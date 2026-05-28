@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Validation Example</title>
+</head>
+<body>
+
+  <h2>Email Validation Form</h2>
+
+  <input type="text" id="email" placeholder="Enter your email">
+  <button onclick="validateEmail()">Check</button>
+  <p id="result"></p>
+
+  <script>
+    function validateEmail() {
+      const emailInput = document.getElementById('email');
+      const result = document.getElementById('result');
+      const email = emailInput.value.trim();
+
+      // Basic email validation pattern
+      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (email === "") {
+        result.textContent = "Please enter an email address.";
+        result.style.color = "red";
+        return;
+      }
+
+      if (pattern.test(email)) {
+        result.textContent = "Valid email address ✅";
+        result.style.color = "green";
+      } else {
+        result.textContent = "Invalid email address ❌";
+        result.style.color = "red";
+      }
+    }
+  </script>
+</body>
